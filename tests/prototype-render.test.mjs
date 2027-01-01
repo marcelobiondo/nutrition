@@ -46,3 +46,30 @@ test('cold launch holds 1400ms, fades and releases the home; reduced motion skip
   if(!reduced){timers.find(t=>t.delay===1400).fn();assert.ok(!bodyClasses.has('home-intro'));}
  }
 });
+
+test('dark is the first-launch default, with a persistent appearance switch only in Preferences',()=>{
+ assert.match(html,/<html lang="pt-BR" data-theme="dark">/);
+ assert.match(html,/name="theme-color" content="#181b18"/);
+ assert.doesNotMatch(html.slice(html.indexOf('<header class="top">'),html.indexOf('</header>')),/id="theme"/);
+ const manifest=JSON.parse(read('pwa/manifest.webmanifest'));
+ assert.equal(manifest.theme_color,'#181b18');assert.equal(manifest.background_color,'#181b18');
+ const values=new Map();
+ function start(){
+  const elems=new Map(),listeners={},meta={};
+  const document={documentElement:{dataset:{theme:'dark'}},querySelector:()=>meta,querySelectorAll:()=>[],getElementById(id){if(!elems.has(id))elems.set(id,{innerHTML:'',addEventListener(){}});return elems.get(id)},addEventListener(type,fn){listeners[type]=fn}};
+  const localStorage={getItem:k=>values.get(k),setItem:(k,v)=>values.set(k,v)};
+  const context=vm.createContext({document,localStorage,console});
+  for(const script of scripts)vm.runInContext(script,context);
+  assert.doesNotMatch(document.getElementById('app').innerHTML,/id="theme"/);
+  vm.runInContext("page='settings';render()",context);
+  return {document,meta,listeners,context};
+ }
+ const first=start();assert.equal(first.document.documentElement.dataset.theme,'dark');
+ assert.match(first.document.getElementById('app').innerHTML,/id="theme" class="theme-switch" checked/);
+ first.listeners.change({target:{id:'theme',checked:false}});
+ assert.equal(first.document.documentElement.dataset.theme,'light');assert.equal(first.meta.content,'#f3f2ee');
+ const second=start();assert.equal(second.document.documentElement.dataset.theme,'light');
+ assert.doesNotMatch(second.document.getElementById('app').innerHTML,/id="theme" class="theme-switch" checked/);
+ second.listeners.change({target:{id:'theme',checked:true}});
+ assert.equal(start().document.documentElement.dataset.theme,'dark');
+});
