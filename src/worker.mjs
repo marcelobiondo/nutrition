@@ -1,8 +1,9 @@
 import {createRemoteJWKSet, jwtVerify} from 'jose';
 import {handleSharedPlan} from './shared-plan.mjs';
+import catalog from '../data/catalog.json' with {type:'json'};
 
 const teamPattern = /^https:\/\/[a-z0-9-]+\.cloudflareaccess\.com$/i;
-const host = 'nutrition-dev.marcelobiondo.com.br';
+const hosts = {dev:'nutrition-dev.marcelobiondo.com.br',production:'nutrition.marcelobiondo.com.br'};
 const cache = new Map();
 const headers = {
   'Cache-Control':'no-store',
@@ -34,7 +35,8 @@ export async function authenticated(request,env,getKeys=remoteKeys){return Boole
 export function makeWorker(getKeys=remoteKeys) {
   return {
     async fetch(request, env) {
-      if(new URL(request.url).hostname!==host)return response('Acesso restrito.',403);
+      const environment=env.NUTRITION_ENV??'dev';
+      if(!Object.hasOwn(hosts,environment)||new URL(request.url).hostname!==hosts[environment])return response('Acesso restrito.',403);
       const identity=await authenticateIdentity(request,env,getKeys);
       if(!identity)return response('Acesso restrito.',403);
       const path=new URL(request.url).pathname;
@@ -42,13 +44,17 @@ export function makeWorker(getKeys=remoteKeys) {
       if(weekMatch)return handleSharedPlan(request,env,identity,weekMatch[1],headers);
       if(request.method!=='GET'&&request.method!=='HEAD') return response('Método não permitido.',405);
       if(path==='/api/status') {
-        if(!env.DB) return response('Banco DEV não configurado.',503);
+        if(!env.DB) return response('Banco não configurado.',503);
         try {
-          const result=await env.DB.prepare('SELECT COUNT(*) AS total FROM catalog_foods').first();
-          return new Response(JSON.stringify({environment:'dev',catalogRecords:result.total}),{
+          // Production initially serves the same versioned bundled reference catalog.
+          // Its separate D1 holds shared plans only; never copy DEV records to PROD.
+          const result=environment==='production'
+            ?await env.DB.prepare('SELECT COUNT(*) AS total FROM shared_week_plans').first().then(()=>({total:catalog.entries.length}))
+            :await env.DB.prepare('SELECT COUNT(*) AS total FROM catalog_foods').first();
+          return new Response(JSON.stringify({environment,catalogRecords:result.total,...(environment==='production'?{catalogStorage:'bundle',plansDatabase:'ready'}:{})}),{
             headers:{...headers,'Content-Type':'application/json'}
           });
-        } catch { return response('Catálogo DEV indisponível.',503); }
+        } catch { return response('Catálogo indisponível.',503); }
       }
       if(path.startsWith('/api/')) return response('Não encontrado.',404);
       const asset=await env.ASSETS.fetch(request);

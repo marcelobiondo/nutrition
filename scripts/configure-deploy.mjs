@@ -1,4 +1,4 @@
-// CI only: build an allowlisted config for the existing DEV Worker.
+// CI only: build an allowlisted config for the isolated Worker target.
 import {mkdirSync,writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 export function configFromEnv(env){
@@ -6,11 +6,14 @@ export function configFromEnv(env){
  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(database_id??'') ||
     !/^https:\/\/[a-z0-9-]+\.cloudflareaccess\.com$/i.test(TEAM_DOMAIN??'') ||
     !/^[0-9a-f]{64}$/i.test(POLICY_AUD??''))throw new Error('Missing or invalid Nutrition DEV configuration.');
+ const target=env.NUTRITION_DEPLOY_TARGET??'dev';
+ if(!['dev','production'].includes(target))throw new Error('Invalid deployment target.');
+ const name=target==='dev'?'nutrition-dev':'nutrition';
  const absolute=p=>fileURLToPath(new URL('../'+p,import.meta.url));
- return {name:'nutrition-dev',main:absolute('src/worker.mjs'),compatibility_date:'2027-01-01',workers_dev:false,preview_urls:false,
+ return {name,main:absolute('src/worker.mjs'),compatibility_date:'2027-01-01',workers_dev:false,preview_urls:false,
   assets:{directory:absolute('dist'),binding:'ASSETS',run_worker_first:true},
-  d1_databases:[{binding:'DB',database_name:'nutrition-dev-db',database_id,migrations_dir:absolute('migrations')}],
-  vars:{TEAM_DOMAIN,POLICY_AUD},keep_vars:true};
+  d1_databases:[{binding:'DB',database_name:name+'-db',database_id,migrations_dir:absolute('migrations')}],
+  vars:{TEAM_DOMAIN,POLICY_AUD,NUTRITION_ENV:target},keep_vars:true};
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){
  const config=configFromEnv(process.env);

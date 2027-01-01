@@ -34,3 +34,13 @@ test('status only returns catalog count and fails when DB is absent',async()=>{
  const r=await worker.fetch(request(t,url,'/api/status'),{...env,DB:{prepare(q){assert.match(q,/COUNT/);return {first:async()=>({total:172})}}}});
  assert.deepEqual(await r.json(),{environment:'dev',catalogRecords:172});
 });
+test('production and DEV trust only their own host and audience',async()=>{
+ const prod='https://nutrition.marcelobiondo.com.br',prodAud='nutrition-production-test';
+ const prodEnv={...env,NUTRITION_ENV:'production',POLICY_AUD:prodAud,DB:{prepare(){return {first:async()=>({total:172})}}}};
+ const tDev=await token(),tProd=await token({audience:prodAud});
+ assert.equal((await worker.fetch(request(tProd,prod),env)).status,403);
+ assert.equal((await worker.fetch(request(tDev,prod),prodEnv)).status,403);
+ assert.equal((await worker.fetch(request(tProd,url),prodEnv)).status,403);
+ assert.equal((await worker.fetch(request(tProd,prod),{...prodEnv,NUTRITION_ENV:'anything'})).status,403);
+ assert.deepEqual(await (await worker.fetch(request(tProd,prod,'/api/status'),prodEnv)).json(),{environment:'production',catalogRecords:172,catalogStorage:'bundle',plansDatabase:'ready'});
+});

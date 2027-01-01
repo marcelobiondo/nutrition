@@ -27,3 +27,7 @@ test('deploy promotion accepts only an uploaded Nutrition DEV version',async()=>
  assert.throws(()=>versionId(JSON.stringify({...entry,worker_name:'workout'})));
  assert.throws(()=>versionId(JSON.stringify(entry)+'\n'+JSON.stringify(entry)));
 });
+test('production CI config is a different Worker and D1 name, with no routes or previews',()=>{
+ const config=configFromEnv({NUTRITION_DEPLOY_TARGET:'production',NUTRITION_D1_ID:'00000000-0000-0000-0000-000000000002',NUTRITION_TEAM_DOMAIN:'https://demo.cloudflareaccess.com',NUTRITION_POLICY_AUD:'b'.repeat(64)});
+ assert.equal(config.name,'nutrition');assert.equal(config.d1_databases[0].database_name,'nutrition-db');assert.equal(config.vars.NUTRITION_ENV,'production');assert.equal(config.preview_urls,false);assert.equal(config.routes,undefined);
+});
