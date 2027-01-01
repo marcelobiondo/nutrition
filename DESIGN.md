@@ -14,3 +14,6 @@
 
 ## Home fotográfica
 Hero responsivo com foto original genérica de alimentação, WebP local, gradiente escuro para leitura, topbar transparente e navegação inferior opaca em telas pequenas. Outras telas mantêm o header padrão.
+
+## Identidade e abertura
+Símbolo monocromático de tigela com folhas, laranja coral sobre fundo marrom-escuro, no mesmo estilo dos outros aplicativos. PNGs de 180, 192 e 512 px, com margem para máscara de ícone. Splash em HTML antes da inicialização, ícone seguido pelo nome e ponto de cor; duração mínima de 1,4 s, saída de 280 ms e entrada suave da home. Respeita preferência de movimento reduzido e tema claro/escuro salvo localmente. URLs novas evitam cache do ícone N.

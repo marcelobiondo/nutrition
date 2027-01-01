@@ -31,3 +31,19 @@ test('production CI config is a different Worker and D1 name, with no routes or 
  const config=configFromEnv({NUTRITION_DEPLOY_TARGET:'production',NUTRITION_D1_ID:'00000000-0000-0000-0000-000000000002',NUTRITION_TEAM_DOMAIN:'https://demo.cloudflareaccess.com',NUTRITION_POLICY_AUD:'b'.repeat(64)});
  assert.equal(config.name,'nutrition');assert.equal(config.d1_databases[0].database_name,'nutrition-db');assert.equal(config.vars.NUTRITION_ENV,'production');assert.equal(config.preview_urls,false);assert.equal(config.routes,undefined);
 });
+
+test('new brand assets are distinct from the N and consistent across PWA and launch',()=>{
+ const manifest=JSON.parse(read('dist/manifest.webmanifest'));
+ assert.ok(manifest.icons.every(i=>i.src.startsWith('/nutrition-icon-')));
+ const html=read('dist/index.html').toString();
+ assert.match(html,/rel="manifest" href="\/manifest.webmanifest" crossorigin="use-credentials"/);
+ assert.match(html,/rel="apple-touch-icon" href="\/nutrition-icon-180.png"/);
+ assert.match(html,/id="nutrition-launch"/);
+ assert.match(html,/class="launch-symbol" src="\/nutrition-icon-192.png"/);
+ assert.match(html,/nutrition-launch-symbol 600ms 80ms/);
+ assert.match(html,/nutrition-launch-word 520ms 550ms/);
+ assert.match(html,/nutrition-launch-out 280ms/);
+ assert.match(html,/nutrition-launch-safety 0s 5s/);
+ assert.match(html,/prefers-reduced-motion:reduce/);
+ assert.deepEqual(read('dist/nutrition-icon-192.png'),read('dist/icon-192.png'));
+});

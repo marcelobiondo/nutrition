@@ -27,3 +27,22 @@ test('catalog micronutrient enrichment keeps original source rows and uncertaint
  const rice=c.entries.find(x=>x.id==='taco:3');assert.equal(rice.nutrients.sodium_mg.value,1);assert.equal(rice.nutrients.potassium_mg.value,15);assert.equal(rice.nutrients.iron_mg.value,.1);
  assert.equal(rice.nutrients.vitamin_c_mg.value,null);
 });
+
+test('cold launch holds 1400ms, fades and releases the home; reduced motion skips the delay',()=>{
+ for(const reduced of [false,true]){
+  const elems=new Map(),timers=[],classes=new Set(),bodyClasses=new Set();
+  const element=id=>{if(!elems.has(id))elems.set(id,{innerHTML:'',value:'',dataset:{},classList:{add(x){classes.add(x)}},remove(){this.removed=true},querySelectorAll:()=>[],querySelector:()=>({focus(){}}),addEventListener(){}});return elems.get(id);};
+  const document={getElementById:element,querySelectorAll:()=>[],addEventListener(){},documentElement:{dataset:{}},body:{classList:{toggle(){},add(x){bodyClasses.add(x)},remove(x){bodyClasses.delete(x)}}}};
+  const window={matchMedia:()=>({matches:reduced}),setTimeout:(fn,delay)=>timers.push({fn,delay})};
+  let clock=0;
+  const context=vm.createContext({document,window,performance:{now:()=>clock+=100},console,alert(){}});
+  for(const script of scripts)vm.runInContext(script,context);
+  assert.equal(timers[0].delay,reduced?0:1300);
+  timers.shift().fn();
+  assert.ok(classes.has('launch-leaving'));
+  assert.equal(bodyClasses.has('home-intro'),!reduced);
+  const removal=timers.find(t=>t.delay===(reduced?0:280));assert.ok(removal);removal.fn();
+  assert.ok(element('nutrition-launch').removed);
+  if(!reduced){timers.find(t=>t.delay===1400).fn();assert.ok(!bodyClasses.has('home-intro'));}
+ }
+});
