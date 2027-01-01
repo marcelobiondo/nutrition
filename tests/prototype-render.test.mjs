@@ -11,10 +11,10 @@ test('standalone prototype parses and renders through each screen without networ
  const document={getElementById:element,querySelectorAll:()=>[],addEventListener(){}};
  const context=vm.createContext({document,console,alert(){}});
  for(const script of scripts)vm.runInContext(script,context);
- assert.match(element('app').innerHTML,/Cardápio da semana/);
+ assert.match(element('app').innerHTML,/Cardápio da semana/);assert.match(element('app').innerHTML,/class="home-hero"/);assert.match(element('app').innerHTML,/workout\.marcelobiondo\.com\.br/);
  assert.equal((element('app').innerHTML.match(/class="meal"/g)||[]).length,2);
  vm.runInContext("const originalWeek=weekStart;slots[0].locked=true;moveWeek(1);if(weekStart===originalWeek)throw Error('week did not advance');moveWeek(-1);if(weekStart!==originalWeek||!slots[0].locked)throw Error('week draft not restored');slots[0].locked=false;day=6;render()",context);assert.match(element('app').innerHTML,/Domingo/);
- vm.runInContext("const before=slots[0].ideaId;choiceShift=1;generate();if(before===slots[0].ideaId)throw Error('same');page='groceries';render()",context);assert.match(element('app').innerHTML,/Ingredientes da semana/);
+ vm.runInContext("const before=slots[0].ideaId;choiceShift=1;generate();if(before===slots[0].ideaId)throw Error('same');page='groceries';render()",context);assert.match(element('app').innerHTML,/Ingredientes da semana/);assert.match(element('app').innerHTML,/Copiar lista para Groceries/);assert.match(element('app').innerHTML,/financial\.marcelobiondo\.com\.br/);const data=vm.runInContext('groceryExport()',context);assert.match(data,/Nutrition — semana/);assert.doesNotMatch(data,/Pessoa A|Pessoa B|kcal|[0-9]+ g\b/);
  vm.runInContext("page='catalog';render()",context);assert.match(element('foodgrid').innerHTML,/Arroz/);
  vm.runInContext("detail('taco:3')",context);assert.match(element('overlay').innerHTML,/Ferro/);
  vm.runInContext("page='settings';render()",context);assert.match(element('app').innerHTML,/Metas individualizadas desativadas/);

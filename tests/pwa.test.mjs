@@ -7,7 +7,7 @@ test('PWA manifest and its PNG assets exist and match sizes',()=>{
  const m=JSON.parse(read('dist/manifest.webmanifest'));
  assert.equal(m.display,'standalone');assert.equal(m.start_url,'/');
  for(const icon of m.icons){const b=read('dist'+icon.src);assert.equal(b.readUInt32BE(16),Number(icon.sizes.split('x')[0]));}
- assert.match(read('dist/index.html').toString(),/rel="manifest"/);
+ assert.match(read('dist/index.html').toString(),/rel="manifest"/);assert.equal(read('dist/healthy-food.webp').subarray(8,12).toString(),'WEBP');
  assert.match(read('dist/_headers').toString(),/worker-src 'self'/);
 });
 test('service worker does not cache authenticated content',()=>{

@@ -11,3 +11,6 @@
 - Calendário abre na semana atual e permite navegar entre semanas, preservando os rascunhos somente na sessão atual.
 - Manifest e ícones originais; service worker network-only, sem armazenamento/caches de páginas autenticadas.
 - O próximo incremento deve migrar a UI para React/TypeScript/Carbon e implementar persistência autorizada no D1. A UI atual não é o MVP final.
+
+## Home fotográfica
+Hero responsivo com foto original genérica de alimentação, WebP local, gradiente escuro para leitura, topbar transparente e navegação inferior opaca em telas pequenas. Outras telas mantêm o header padrão.

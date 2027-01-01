@@ -1,7 +1,7 @@
 import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
-const files = {'/':'index.html','/index.html':'index.html','/manifest.webmanifest':'manifest.webmanifest','/sw.js':'sw.js','/icon-180.png':'icon-180.png','/icon-192.png':'icon-192.png','/icon-512.png':'icon-512.png'};
-const types = {html:'text/html; charset=utf-8',webmanifest:'application/manifest+json',js:'application/javascript; charset=utf-8',png:'image/png'};
+const files = {'/':'index.html','/index.html':'index.html','/manifest.webmanifest':'manifest.webmanifest','/sw.js':'sw.js','/icon-180.png':'icon-180.png','/icon-192.png':'icon-192.png','/icon-512.png':'icon-512.png','/healthy-food.webp':'healthy-food.webp'};
+const types = {html:'text/html; charset=utf-8',webmanifest:'application/manifest+json',js:'application/javascript; charset=utf-8',png:'image/png',webp:'image/webp'};
 const headers={
  'Cache-Control':'no-store',
  'X-Robots-Tag':'noindex, nofollow',
