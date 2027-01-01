@@ -2,7 +2,7 @@
 
 Um assistente de planejamento alimentar que transforma preferências e rotina em refeições que cabem na vida real.
 
-**Status:** protótipo DEV v0.2 publicado no Worker `nutrition-dev`, com acesso restrito. Catálogo importado em D1 exclusivo; sem persistência de dados reais de saúde. Login autenticado confirmado pelo usuário. A v0.3 prepara a instalação PWA, navegação mobile e semanas reais; publicação depende de CI/CD dedicada.
+**Status:** protótipo DEV v0.2 publicado no Worker `nutrition-dev`, com acesso restrito. Catálogo importado em D1 exclusivo; sem persistência de dados reais de saúde. Login autenticado confirmado pelo usuário. A v0.4 prepara a persistência compartilhada, além da instalação PWA da v0.3; publicação depende de CI/CD dedicada. A tabela e a allowlist do DEV já foram preparadas.
 
 ## Executar localmente
 
@@ -14,7 +14,7 @@ npm test
 npm run dev
 ```
 
-Abra http://127.0.0.1:4173. O DEV roda apenas no loopback; todos os dados de interação são demonstrativos e descartados ao recarregar.
+Abra http://127.0.0.1:4173. O DEV roda apenas no loopback; no ambiente local, todos os dados de interação são demonstrativos e descartados ao recarregar. No DEV autenticado, a semana pode ser explicitamente salva para os dois membros.
 
 `npm run build` gera `dist/index.html` autocontido, com dados TACO e motor determinístico. A configuração `wrangler.dev.jsonc` prepara um Worker DEV isolado com assets protegidos por JWT, sem domínio, preview público, banco remoto ou ligação a produção. A configuração versionada permanece sem rota ou credenciais; a implantação real usa configuração local ignorada. Consulte o procedimento antes de publicar.
 

@@ -17,6 +17,13 @@ test('service worker does not cache authenticated content',()=>{
 test('CI config rejects incomplete secrets and exclusively targets DEV',()=>{
  assert.throws(()=>configFromEnv({}));
  const config=configFromEnv({NUTRITION_D1_ID:'00000000-0000-0000-0000-000000000001',NUTRITION_TEAM_DOMAIN:'https://demo.cloudflareaccess.com',NUTRITION_POLICY_AUD:'a'.repeat(64)});
- assert.equal(config.name,'nutrition-dev');assert.equal(config.routes[0].pattern,'nutrition-dev.marcelobiondo.com.br');
+ assert.equal(config.name,'nutrition-dev');assert.equal(config.routes,undefined);assert.equal(config.keep_vars,true);
  assert.equal(config.workers_dev,false);assert.equal(config.preview_urls,false);assert.equal(config.d1_databases[0].database_name,'nutrition-dev-db');
+});
+test('deploy promotion accepts only an uploaded Nutrition DEV version',async()=>{
+ const {versionId}=await import('../scripts/read-deploy-version.mjs');
+ const entry={type:'version-upload',worker_name:'nutrition-dev',version_id:'00000000-0000-0000-0000-000000000001'};
+ assert.equal(versionId(JSON.stringify(entry)),entry.version_id);
+ assert.throws(()=>versionId(JSON.stringify({...entry,worker_name:'workout'})));
+ assert.throws(()=>versionId(JSON.stringify(entry)+'\n'+JSON.stringify(entry)));
 });

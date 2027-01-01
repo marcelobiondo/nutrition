@@ -1,4 +1,5 @@
 import {createRemoteJWKSet, jwtVerify} from 'jose';
+import {handleSharedPlan} from './shared-plan.mjs';
 
 const teamPattern = /^https:\/\/[a-z0-9-]+\.cloudflareaccess\.com$/i;
 const host = 'nutrition-dev.marcelobiondo.com.br';
@@ -17,7 +18,7 @@ function remoteKeys(issuer) {
   if (!cache.has(issuer)) cache.set(issuer,createRemoteJWKSet(new URL('/cdn-cgi/access/certs',issuer)));
   return cache.get(issuer);
 }
-export async function authenticated(request, env, getKeys=remoteKeys) {
+export async function authenticateIdentity(request, env, getKeys=remoteKeys) {
   const issuer=env.TEAM_DOMAIN, audience=env.POLICY_AUD;
   if (typeof issuer!=='string'||!teamPattern.test(issuer)||typeof audience!=='string'||!audience.trim()) return false;
   const token=request.headers.get('Cf-Access-Jwt-Assertion');
@@ -26,15 +27,20 @@ export async function authenticated(request, env, getKeys=remoteKeys) {
     const {payload}=await jwtVerify(token,getKeys(issuer),{
       issuer,audience,algorithms:['RS256'],requiredClaims:['exp','sub','iat'],
     });
-    return typeof payload.sub==='string'&&payload.sub.length>0&&typeof payload.email==='string'&&payload.email.length>0;
+    return typeof payload.sub==='string'&&payload.sub.length>0&&typeof payload.email==='string'&&payload.email.length>0?{sub:payload.sub,email:payload.email}:null;
   } catch { return false; }
 }
+export async function authenticated(request,env,getKeys=remoteKeys){return Boolean(await authenticateIdentity(request,env,getKeys));}
 export function makeWorker(getKeys=remoteKeys) {
   return {
     async fetch(request, env) {
-      if(new URL(request.url).hostname!==host||!await authenticated(request,env,getKeys)) return response('Acesso restrito.',403);
-      if(request.method!=='GET'&&request.method!=='HEAD') return response('Método não permitido.',405);
+      if(new URL(request.url).hostname!==host)return response('Acesso restrito.',403);
+      const identity=await authenticateIdentity(request,env,getKeys);
+      if(!identity)return response('Acesso restrito.',403);
       const path=new URL(request.url).pathname;
+      const weekMatch=path.match(/^\/api\/plans\/([^/]+)$/);
+      if(weekMatch)return handleSharedPlan(request,env,identity,weekMatch[1],headers);
+      if(request.method!=='GET'&&request.method!=='HEAD') return response('Método não permitido.',405);
       if(path==='/api/status') {
         if(!env.DB) return response('Banco DEV não configurado.',503);
         try {

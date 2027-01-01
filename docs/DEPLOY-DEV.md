@@ -44,7 +44,7 @@ Referências:
 O job `deploy-dev` roda **somente** em push para `dev`, depois dos testes, e permanece desabilitado até a configuração explícita de credenciais. Não aplica migrations, não semeia o D1, não muda o Access nem toca produção.
 
 1. No GitHub, crie o ambiente `nutrition-dev` em Settings → Environments e restrinja deployments ao branch `dev`.
-2. Em Cloudflare, crie um **novo** API token dedicado a CI, preferencialmente account-owned e restrito ao Worker `nutrition-dev` (Editor), se o recurso granular estiver disponível na conta. Para manter o custom domain configurado pelo Wrangler, autorize Workers Routes Write apenas na zona pertinente. Use Account Settings Read e somente acesso de leitura ao D1 DEV se necessário. Não conceda KV, R2 ou D1 Write; não use tokens dos demais apps. Se a conta só oferecer Workers Scripts Edit no nível da conta, revise o risco (pode editar outros Workers) antes de prosseguir.
+2. Em Cloudflare, crie um **novo** token account-owned com escopo Workers especificados → nutrition-dev → Individual Workers Editor, disponível nesta conta. Sem permissão global, Zones Write, D1 Write, KV ou R2. O pipeline usa upload de versão e promoção a 100%, sem reconciliar rotas; as rotas existentes ficam mantidas. Se a API exigir permissão adicional, não aumente o escopo automaticamente.
 3. Em Settings → Environments → nutrition-dev → Environment secrets, adicione:
    - `CLOUDFLARE_API_TOKEN`: o novo token (nunca cole em chat, commit, issue ou logs).
    - `CLOUDFLARE_ACCOUNT_ID`: ID da conta.
@@ -54,4 +54,12 @@ O job `deploy-dev` roda **somente** em push para `dev`, depois dos testes, e per
 4. Em Settings → Secrets and variables → Actions → Variables, crie **repository variable** `NUTRITION_DEV_DEPLOY_ENABLED` com valor `true`. Faça novo commit/push em dev; não habilite antes dos secrets.
 5. Verifique o job, login autorizado, status do catálogo, recusa de acessos anônimos/host alternativo, manifest e instalação. Revogue o token se não for mais necessário; não reutilize a credencial temporária revogada da primeira implantação.
 
-O script `scripts/configure-deploy.mjs` aceita apenas os dados necessários do ambiente e gera arquivo ignorado pelo Git, com Worker, domínio e banco DEV fixos. Sem configuração válida, falha antes de executar Wrangler. Referências: https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/ e https://developers.cloudflare.com/workers/authorization/workers/.
+O script `scripts/configure-deploy.mjs` aceita apenas os dados necessários do ambiente e gera arquivo ignorado pelo Git, com Worker e banco DEV fixos, sem modificar o domínio. Sem configuração válida, falha antes de executar Wrangler. Referências: https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/ e https://developers.cloudflare.com/workers/authorization/workers/.
+
+## Incremento de persistência (v0.4)
+- Migração aditiva 0003 executada no console de nutrition-dev-db; conferência: 0 semanas, 172 alimentos, 4472 nutrientes. Não executar 0001/0002 novamente no remoto sem reconciliar o histórico.
+- Segredo HOUSEHOLD_MEMBERS configurado diretamente no Worker DEV com os dois e-mails já autorizados pela política Nutrition DEV. O valor não é versionado em Git. A API retorna 403 se o segredo estiver ausente, malformado ou o usuário não for um membro.
+- Rotas GET/PUT/DELETE /api/plans/YYYY-MM-DD (segunda-feira), validação de esquema e compare-and-swap por revisão. PUT/DELETE exigem Origin do DEV e JSON. Não salva alergias, dados clínicos, metas ou consumo; o conteúdo compartilhado é o cardápio e as porções planejadas, visíveis a ambos.
+- Pipeline de versão exige confirmação de um upload do Worker nutrition-dev no output estruturado do Wrangler. As rotas e Access já existentes não são reconciliadas; o segredo se mantém no ambiente.
+- Token de conta granular de 90 dias preparado na tela de revisão, ainda não criado. O responsável deve gerar e colocar diretamente no secret de GitHub sem colar em conversa.
+- Verificar as duas identidades reais e os erros 409 simultâneos antes de habilitar uso regular. Testes locais usam SQLite e JWT sintéticos, não dados reais.

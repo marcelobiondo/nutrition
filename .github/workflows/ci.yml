@@ -36,8 +36,14 @@ jobs:
           NUTRITION_D1_ID: ${{ secrets.NUTRITION_D1_ID }}
           NUTRITION_TEAM_DOMAIN: ${{ secrets.NUTRITION_TEAM_DOMAIN }}
           NUTRITION_POLICY_AUD: ${{ secrets.NUTRITION_POLICY_AUD }}
-      - name: Deploy existing DEV Worker
-        run: npx --no-install wrangler deploy --config .local/wrangler.ci.json
+      - name: Upload and deploy version without changing routes
+        run: |
+          export WRANGLER_OUTPUT_FILE_PATH="$RUNNER_TEMP/nutrition-version.jsonl"
+          rm -f "$WRANGLER_OUTPUT_FILE_PATH"
+          npx --no-install wrangler versions upload --config .local/wrangler.ci.json --name nutrition-dev
+          VERSION_ID="$(node scripts/read-deploy-version.mjs "$WRANGLER_OUTPUT_FILE_PATH")"
+          unset WRANGLER_OUTPUT_FILE_PATH
+          npx --no-install wrangler versions deploy --config .local/wrangler.ci.json --name nutrition-dev "$VERSION_ID@100%" --yes
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

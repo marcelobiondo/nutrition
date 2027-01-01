@@ -17,3 +17,6 @@ Referências: https://developers.cloudflare.com/workers/static-assets/ ; https:/
 O procedimento operacional e o seed do catálogo estão em [DEPLOY-DEV.md](DEPLOY-DEV.md).
 
 Em 2027-01-01, o domínio DEV foi publicado com Access, D1 e upload manual. A configuração versionada continua sem rotas ou identificadores remotos; a configuração local ignorada foi usada para o deploy. Teste autenticado e deploy automático permanecem pendentes.
+
+## Persistência DEV v0.4
+Uma aplicação privada para um único domicílio explicitamente configurado. As duas identidades permitidas pelo Access devem também constar no segredo HOUSEHOLD_MEMBERS. A API compartilha somente o cardápio e porções planejadas entre os dois; dados clínicos, perfis, objetivos, alergias e consumo real não são persistidos. O controle de concorrência por revisão impede sobrescritas silenciosas. A exclusão lógica mantém somente uma revisão sem conteúdo; backups/time travel do provedor podem reter versões anteriores segundo sua política. O frontend atual continua modular HTML/JS; migração React/Carbon permanece etapa posterior.

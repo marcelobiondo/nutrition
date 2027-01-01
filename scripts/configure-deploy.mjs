@@ -10,7 +10,7 @@ export function configFromEnv(env){
  return {name:'nutrition-dev',main:absolute('src/worker.mjs'),compatibility_date:'2027-01-01',workers_dev:false,preview_urls:false,
   assets:{directory:absolute('dist'),binding:'ASSETS',run_worker_first:true},
   d1_databases:[{binding:'DB',database_name:'nutrition-dev-db',database_id,migrations_dir:absolute('migrations')}],
-  vars:{TEAM_DOMAIN,POLICY_AUD},routes:[{pattern:'nutrition-dev.marcelobiondo.com.br',custom_domain:true}]};
+  vars:{TEAM_DOMAIN,POLICY_AUD},keep_vars:true};
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){
  const config=configFromEnv(process.env);
