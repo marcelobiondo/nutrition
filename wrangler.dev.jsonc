@@ -1,10 +1,13 @@
 {
   "name": "nutrition-dev",
+  "main": "src/worker.mjs",
   "compatibility_date": "2027-01-01",
-  // Prepared only. No custom domain or public preview until Access is configured.
+  // No public hostname, preview or remote DB until the account is configured.
   "workers_dev": false,
   "preview_urls": false,
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true
   }
 }

@@ -3,13 +3,22 @@
   "version": "0.2.0",
   "private": true,
   "type": "module",
-  "engines": {"node": ">=22"},
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build:catalog": "node scripts/import-taco.mjs",
     "build": "npm run build:catalog && node scripts/build-ideas.mjs && node scripts/build-prototype.mjs && node scripts/build-dev.mjs",
     "dev": "npm run build && node scripts/serve-dev.mjs",
     "test": "npm run build && node --test tests/*.test.mjs",
     "demo": "npm run build:catalog && node scripts/build-ideas.mjs && node scripts/demo.mjs",
-    "test:browser": "node scripts/browser-check.cjs"
+    "test:browser": "node scripts/browser-check.cjs",
+    "seed:catalog": "npm run build:catalog && node scripts/seed-catalog.mjs"
+  },
+  "dependencies": {
+    "jose": "6.3.1"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
   }
 }

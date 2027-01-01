@@ -1,0 +1,31 @@
+# Operação DEV — Cloudflare
+Status: preparação local; nenhum recurso remoto criado por esta configuração.
+
+## Recursos exclusivos
+- Worker: `nutrition-dev`
+- D1: `nutrition-dev-db`, binding `DB`
+- Domínio: `nutrition-dev.marcelobiondo.com.br`
+- Access: aplicação exclusiva desse Worker/domínio, com política Allow somente para os e-mails previamente autorizados (Marcelo e Gabi), sem Bypass ou Everyone.
+- Produção (`nutrition.marcelobiondo.com.br`), Workout, Groceries e Financial permanecem intocados.
+
+Não colocar IDs, dados pessoais, credenciais ou tokens neste repositório público. Não habilitar deploy automático até os testes de acesso. Não criar recursos pagos nem alterar as políticas das outras aplicações.
+
+## Ordem de configuração (após login)
+1. Verificar conta/zona, ausência de recursos conflitantes e plano Free. Instalar dependências (`npm ci`), executar `npm test`, `npm run seed:catalog` e validar o empacotamento com `npx wrangler deploy --dry-run --config wrangler.dev.jsonc`.
+2. Criar um D1 exclusivo (dashboard ou `npx wrangler d1 create nutrition-dev-db`). Anotar ID no ambiente local/Cloudflare, não no Git. Criar uma cópia ignorada `.local/wrangler.dev.jsonc` usando caminhos absolutos para `main`, `assets.directory` e `migrations_dir` quando necessário. Adicionar `d1_databases` com binding DB, database_name nutrition-dev-db, ID real e migrations_dir do projeto. Não apontar para D1 de produção ou outro app.
+3. Aplicar migrations e seed primeiro localmente; verificar contagens, estados ausentes, integridade referencial e repetição do seed. Depois repetir no banco DEV remoto com o arquivo de configuração local e flag `--remote` explícita; verificar o nome e ID antes de confirmar.
+   - `npx wrangler d1 migrations apply nutrition-dev-db --config .local/wrangler.dev.jsonc --local`
+   - `npx wrangler d1 execute nutrition-dev-db --config .local/wrangler.dev.jsonc --local --file .local/catalog-seed.sql`
+   - Após revisão: repetir com `--remote` no lugar de `--local`.
+4. Criar ou conectar exclusivamente o Worker ao branch dev, com a configuração revisada sem rotas e previews. Manter `workers_dev:false` e `preview_urls:false`. O Worker rejeita requisições por padrão, inclusive assets, sem JWT validado.
+5. Proteger a aplicação inteira com Cloudflare Access (policy restrita, assinaturas RS256); configurar TEAM_DOMAIN (URL https da equipe cloudflareaccess.com, sem barra final) e POLICY_AUD (AUD exclusivo). Não reutilizar AUD dos outros apps. Configurar as variáveis no ambiente real, não no Git. Na configuração final, adicionar o custom domain exclusivamente DEV. Nunca permitir acesso anônimo.
+6. Confirmar que o acesso anônimo, JWT inválido, AUD de outro app e hostnames alternativos são recusados; autenticar contas autorizadas e testar a home. A URL /api/status responde somente ao usuário autenticado e informa a contagem de registros do D1. Validar /api/status e testar sessão em janela separada. Verificar logs sem expor tokens. Sem perfis reais, ainda.
+7. Depois de validar a implantação manual DEV, configurar CI/CD para branch dev com acesso de menor privilégio e sem deploy de main. Manter credenciais no ambiente seguro ou integração oficial, não no Git.
+
+## Observações
+Worker com assets estáticos não recebe necessariamente ctx.access; por isso usa validação de JWT via jose, issuer, AUD e chaves públicas do Access. O protótipo não grava dados e não inclui metas personalizadas. O futuro backend deve verificar autorização por domicílio/perfil e proteger integrações com os demais apps separadamente.
+
+Referências:
+- https://developers.cloudflare.com/workers/configuration/cloudflare-access/
+- https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/
+- https://developers.cloudflare.com/workers/static-assets/binding/

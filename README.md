@@ -2,7 +2,7 @@
 
 Um assistente de planejamento alimentar que transforma preferências e rotina em refeições que cabem na vida real.
 
-**Status:** protótipo DEV v0.2. Sem publicação, autenticação, persistência de dados de saúde ou recomendações nutricionais individualizadas.
+**Status:** protótipo DEV v0.2. Sem publicação ou persistência de dados de saúde. O Worker possui validação de Access preparada, ainda sem configuração remota.
 
 ## Executar localmente
 
@@ -16,7 +16,7 @@ npm run dev
 
 Abra http://127.0.0.1:4173. O DEV roda apenas no loopback; todos os dados de interação são demonstrativos e descartados ao recarregar.
 
-`npm run build` gera `dist/index.html` autocontido, com dados TACO e motor determinístico. A configuração `wrangler.dev.jsonc` prepara assets de um Worker DEV isolado, sem domínio, preview público, banco remoto ou ligação a produção. Não execute deploy até configurar Cloudflare Access e confirmar o domínio DEV.
+`npm run build` gera `dist/index.html` autocontido, com dados TACO e motor determinístico. A configuração `wrangler.dev.jsonc` prepara um Worker DEV isolado com assets protegidos por JWT, sem domínio, preview público, banco remoto ou ligação a produção. Não execute deploy até configurar Cloudflare Access e confirmar o domínio DEV.
 
 ## Organização
 
@@ -25,6 +25,9 @@ Abra http://127.0.0.1:4173. O DEV roda apenas no loopback; todos os dados de int
 - `scripts/import-taco.mjs`: normalização, preservação de proveniência e status.
 - `prototype/`: UI demonstrativa e responsiva, em HTML/CSS/JS modularizado; futura migração para React/TypeScript/Carbon.
 - `migrations/`: esquema inicial do catálogo para SQLite/D1; ainda não aplicado remotamente.
+- `src/worker.mjs`: proteção de acesso, assets e diagnóstico autenticado do D1.
+- `npm run seed:catalog`: gera SQL local idempotente de carga do catálogo.
+- `docs/DEPLOY-DEV.md`: checklist de configuração e publicação segura.
 - `docs/NUTRITION-STRATEGIES.md`: evidências e gates clínicos.
 - `PRODUCT.md`, `DESIGN.md`, `docs/ARCHITECTURE.md`: decisões de produto e implementação.
 - `tests/`: testes Node, inclusive renderização com DOM simulado.
