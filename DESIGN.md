@@ -1,0 +1,7 @@
+# Design — Nutrition
+- Identidade provisória: laranja, neutros quentes, claro/escuro, foco em leitura e hierarquia.
+- Mobile-first: calendário compacto de 7 dias, cards de almoço/jantar, ações para substituir, editar porção, fixar ou trocar. Desktop: cardápio + resumo lateral.
+- Separar preparação compartilhada das porções individuais. Nunca presumir consumo. Possibilidade de ocultar números.
+- Estados: sem plano, bloqueio de segurança, falta de composição/conversões, prévia de compras, integração ausente. Sem mensagens punitivas.
+- A versão DEV é HTML/CSS/JS; a implementação final deve reutilizar React, TypeScript, Vite, IBM Carbon e padrões dos outros apps com tokens de tema próprios.
+- Revisar antes do MVP: foco de modal, leitor de tela, contraste, alvos de toque, safe areas iOS, navegação por teclado, responsividade em dispositivos reais.

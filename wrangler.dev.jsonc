@@ -1,0 +1,10 @@
+{
+  "name": "nutrition-dev",
+  "compatibility_date": "2027-01-01",
+  // Prepared only. No custom domain or public preview until Access is configured.
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist"
+  }
+}

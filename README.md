@@ -1,2 +1,43 @@
-# nutrition
-Um assistente de planejamento alimentar que transforma seus objetivos, preferências e rotina em refeições que cabem na sua vida.
+# Nutrition
+
+Um assistente de planejamento alimentar que transforma preferências e rotina em refeições que cabem na vida real.
+
+**Status:** protótipo DEV v0.2. Sem publicação, autenticação, persistência de dados de saúde ou recomendações nutricionais individualizadas.
+
+## Executar localmente
+
+Requer Node.js 22+.
+
+```sh
+npm ci
+npm test
+npm run dev
+```
+
+Abra http://127.0.0.1:4173. O DEV roda apenas no loopback; todos os dados de interação são demonstrativos e descartados ao recarregar.
+
+`npm run build` gera `dist/index.html` autocontido, com dados TACO e motor determinístico. A configuração `wrangler.dev.jsonc` prepara assets de um Worker DEV isolado, sem domínio, preview público, banco remoto ou ligação a produção. Não execute deploy até configurar Cloudflare Access e confirmar o domínio DEV.
+
+## Organização
+
+- `src/engine.mjs`: cálculo nutricional, planejamento culinário, trocas, prévia de compras.
+- `data/taco-extract.json` / `taco-micro-extract.json`: amostra de 172 registros da tabela 1 TACO, 26 campos conhecidos ou faltantes; não é uma importação integral.
+- `scripts/import-taco.mjs`: normalização, preservação de proveniência e status.
+- `prototype/`: UI demonstrativa e responsiva, em HTML/CSS/JS modularizado; futura migração para React/TypeScript/Carbon.
+- `migrations/`: esquema inicial do catálogo para SQLite/D1; ainda não aplicado remotamente.
+- `docs/NUTRITION-STRATEGIES.md`: evidências e gates clínicos.
+- `PRODUCT.md`, `DESIGN.md`, `docs/ARCHITECTURE.md`: decisões de produto e implementação.
+- `tests/`: testes Node, inclusive renderização com DOM simulado.
+
+## Dados e atribuição
+
+NEPA/UNICAMP. Tabela brasileira de composição de alimentos (TACO). 4. ed. revisada e ampliada. Campinas: NEPA-UNICAMP, 2011.
+[Publicação oficial](https://nepa.unicamp.br/wp-content/uploads/sites/27/2023/10/taco_4_edicao_ampliada_e_revisada.pdf) · [Termos de uso e atribuição](https://nepa.unicamp.br/publicacoes/).
+
+Amostra extraída do texto indexado do PDF oficial. O Excel oficial não foi obtido; validar todos os registros e notas antes de produção. Valores NA, traço e ausentes são distintos de zero. Os grupos culinários são classificação interna preliminar. Não há validação de alergênicos, medidas caseiras ou rendimento de preparo; USDA ainda não importado. As 30 combinações são ideias culinárias, não receitas completas nem planos alimentares validados.
+
+## Limites e segurança
+
+A aplicação não contém perfis reais, dados clínicos, tokens ou IDs privados. Não inserir dados pessoais de saúde no repositório ou protótipo. Sem cálculo de déficit, metas prescritas ou compensação por exercício; declaração de alergia bloqueia sugestões até revisão. Almoço e jantar não correspondem à alimentação diária completa. Não usar o protótipo como recomendação profissional.
+
+Browser check pendente: o navegador local da fase 0.2 não estava instalado corretamente. O teste Node com DOM simulado não substitui validação visual ou teste de acessibilidade real. Build e CI não são deploy.

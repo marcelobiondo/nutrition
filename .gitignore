@@ -1,0 +1,12 @@
+node_modules/
+dist/
+data/catalog.json
+data/catalog.csv
+prototype/Nutrition-Prototype-v0.2.html
+.wrangler/
+.local/
+.env*
+.dev.vars*
+*.sqlite
+*.sqlite-*
+.DS_Store

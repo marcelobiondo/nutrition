@@ -1,0 +1,772 @@
+[
+  {
+    "id": "idea-01",
+    "title": "Frango grelhado, arroz e feijão, brócolis",
+    "slots": [
+      "lunch",
+      "dinner"
+    ],
+    "components": [
+      {
+        "foodId": "taco:410",
+        "role": "main"
+      },
+      {
+        "foodId": "taco:3",
+        "role": "base"
+      },
+      {
+        "foodId": "taco:561",
+        "role": "legume"
+      },
+      {
+        "foodId": "taco:100",
+        "role": "vegetable"
+      }
+    ],
+    "status": "culinary_draft",
+    "portionMode": "manual",
+    "recipeComplete": false
+  },
+  {
+    "id": "idea-02",
+    "title": "Patinho grelhado, arroz e cenoura",
+    "slots": [
+      "lunch",
+      "dinner"
+    ],
+    "components": [
+      {
+        "foodId": "taco:377",
+        "role": "main"
+      },
+      {
+        "foodId": "taco:3",
+        "role": "base"
+      },
+      {
+        "foodId": "taco:109",
+        "role": "vegetable"
+      }
+    ],
+    "status": "culinary_draft",
+    "portionMode": "manual",
+    "recipeComplete": false
+  },
+  {
+    "id": "idea-03",
+    "title": "Merluza assada, batata e couve-flor",
+    "slots": [
+      "lunch",
+      "dinner"
+    ],
+    "components": [
+      {
+        "foodId": "taco:301",
+        "role": "main"
+      },
+      {
+        "foodId": "taco:91",
+        "role": "base"
+      },
+      {
+        "foodId": "taco:118",
+        "role": "vegetable"
+      }
+    ],
+    "status": "culinary_draft",
+    "portionMode": "manual",
+    "recipeComplete": false
+  },
+  {
+    "id": "idea-04",
+    "title": "Ovos cozidos, mandioca e salada de folhas",
+    "slots": [
+      "lunch",
+      "dinner"
+    ],
+    "components": [
+      {
+        "foodId": "taco:488",
+        "role": "main"
+      },
+      {
+        "foodId": "taco:129",
+        "role": "base"
+      },
+      {
+        "foodId": "taco:78",
+        "role": "vegetable"
+      },
+      {
+        "foodId": "taco:157",
+        "role": "vegetable"
+      }
+    ],
+    "status": "culinary_draft",
+    "portionMode": "manual",
+    "recipeComplete": false
+  },
+  {
+    "id": "idea-05",
+    "title": "Lombo assado, batata-doce e abobrinha",
+    "slots": [
+      "lunch",
+      "dinner"
+    ],
+    "components": [
+      {
+        "foodId": "taco:432",
+        "role": "main"
+      },
+      {
+        "foodId": "taco:88",
+        "role": "base"
+      },
+      {
+        "foodId": "taco:70",
+        "role": "vegetable"
+      }
+    ],
+    "status": "culinary_draft",
+    "portionMode": "manual",
+    "recipeComplete": false
+  },
+  {
+    "id": "idea-06",
+    "title": "Acém moído, arroz e abóbora",
+    "slots": [
+      "lunch",
+      "dinner"
+    ],
+    "components": [
+      {
+        "foodId": "taco:326",
+        "role": "main"
+      },
+      {
+        "foodId": "taco:3",
+        "role": "base"
+      },
+      {
+        "foodId": "taco:64",
+        "role": "vegetable"
+      }
+    ],
+    "status": "culinary_draft",
+    "portionMode": "manual",
+    "recipeComplete": false
+  },
+  {
+    "id": "idea-07",
+    "title": "Salmão grelhado, batata e brócolis",
+    "slots": [
+      "lunch",
+      "dinner"
+    ],
+    "components": [
+      {
+        "foodId": "taco:317",
+        "role": "main"
+      },
+      {
+        "foodId": "taco:91",
+        "role": "base"
+      },
+      {
+        "foodId": "taco:100",
+        "role": "vegetable"
+      }
+    ],
+    "status": "culinary_draft",
+    "portionMode": "manual",
+    "recipeComplete": false
+  },
+  {
+    "id": "idea-08",
+    "title": "Frango cozido, mandioca e chuchu",
+    "slots": [
+      "lunch",
+      "dinner"
+    ],
+    "components": [
+      {
+        "foodId": "taco:408",
+        "role": "main"
+      },
+      {
+        "foodId": "taco:129",
+        "role": "base"
+      },
+      {
+        "foodId": "taco:112",
+        "role": "vegetable"
+      }
+    ],
+    "status": "culinary_draft",
+    "portionMode": "manual",
+    "recipeComplete": false
+  },
+  {
+    "id": "idea-09",
+    "title": "Feijão preto, arroz e couve",
+    "slots": [
+      "lunch",
+      "dinner"
+    ],
+    "components": [
+      {
+        "foodId": "taco:567",
+        "role": "main"
+      },
+      {
+        "foodId": "taco:3",
+        "role": "base"
+      },
+      {
+        "foodId": "taco:116",
+        "role": "vegetable"
+      }
+    ],
+    "status": "culinary_draft",
+    "portionMode": "manual",
+    "recipeComplete": false
+  },
+  {
+    "id": "idea-10",
+    "title": "Lentilha, arroz e cenoura",
+    "slots": [
+      "lunch",
+      "dinner"
+    ],
+    "components": [
+      {
+        "foodId": "taco:577",
+        "role": "main"
+      },
+      {
+        "foodId": "taco:3",
+        "role": "base"
+      },
+      {
+        "foodId": "taco:109",
+        "role": "vegetable"
+      }
+    ],
+    "status": "culinary_draft",
+    "portionMode": "manual",
+    "recipeComplete": false
+  },
+  {
+    "id": "idea-11",
+    "title": "Pintado grelhado, batata e abobrinha",
+    "slots": [
+      "lunch",
+      "dinner"
+    ],
+    "components": [
+      {
+        "foodId": "taco:313",
+        "role": "main"
+      },
+      {
+        "foodId": "taco:91",
+        "role": "base"
+      },
+      {
+        "foodId": "taco:70",
+        "role": "vegetable"
+      }
+    ],
+    "status": "culinary_draft",
+    "portionMode": "manual",
+    "recipeComplete": false
+  },
+  {
+    "id": "idea-12",
+    "title": "Coxão mole cozido, arroz e beterraba",
+    "slots": [
+      "lunch",
+      "dinner"
+    ],
+    "components": [
+      {
+        "foodId": "taco:351",
+        "role": "main"
+      },
+      {
+        "foodId": "taco:3",
+        "role": "base"
+      },
+      {
+        "foodId": "taco:97",
+        "role": "vegetable"
+      }
+    ],
+    "status": "culinary_draft",
+    "portionMode": "manual",
+    "recipeComplete": false
+  },
+  {
+    "id": "idea-13",
+    "title": "Sobrecoxa assada, batata e repolho",
+    "slots": [
+      "lunch",
+      "dinner"
+    ],
+    "components": [
+      {
+        "foodId": "taco:413",
+        "role": "main"
+      },
+      {
+        "foodId": "taco:91",
+        "role": "base"
+      },
+      {
+        "foodId": "taco:151",
+        "role": "vegetable"
+      }
+    ],
+    "status": "culinary_draft",
+    "portionMode": "manual",
+    "recipeComplete": false
+  },
+  {
+    "id": "idea-14",
+    "title": "Ovos cozidos, arroz e brócolis",
+    "slots": [
+      "lunch",
+      "dinner"
+    ],
+    "components": [
+      {
+        "foodId": "taco:488",
+        "role": "main"
+      },
+      {
+        "foodId": "taco:3",
+        "role": "base"
+      },
+      {
+        "foodId": "taco:100",
+        "role": "vegetable"
+      }
+    ],
+    "status": "culinary_draft",
+    "portionMode": "manual",
+    "recipeComplete": false
+  },
+  {
+    "id": "idea-15",
+    "title": "Frango grelhado, batata-doce e salada",
+    "slots": [
+      "lunch",
+      "dinner"
+    ],
+    "components": [
+      {
+        "foodId": "taco:410",
+        "role": "main"
+      },
+      {
+        "foodId": "taco:88",
+        "role": "base"
+      },
+      {
+        "foodId": "taco:78",
+        "role": "vegetable"
+      },
+      {
+        "foodId": "taco:157",
+        "role": "vegetable"
+      }
+    ],
+    "status": "culinary_draft",
+    "portionMode": "manual",
+    "recipeComplete": false
+  },
+  {
+    "id": "idea-16",
+    "title": "Patinho grelhado, mandioca e couve-flor",
+    "slots": [
+      "lunch",
+      "dinner"
+    ],
+    "components": [
+      {
+        "foodId": "taco:377",
+        "role": "main"
+      },
+      {
+        "foodId": "taco:129",
+        "role": "base"
+      },
+      {
+        "foodId": "taco:118",
+        "role": "vegetable"
+      }
+    ],
+    "status": "culinary_draft",
+    "portionMode": "manual",
+    "recipeComplete": false
+  },
+  {
+    "id": "idea-17",
+    "title": "Sardinha assada, arroz e abóbora",
+    "slots": [
+      "lunch",
+      "dinner"
+    ],
+    "components": [
+      {
+        "foodId": "taco:318",
+        "role": "main"
+      },
+      {
+        "foodId": "taco:3",
+        "role": "base"
+      },
+      {
+        "foodId": "taco:64",
+        "role": "vegetable"
+      }
+    ],
+    "status": "culinary_draft",
+    "portionMode": "manual",
+    "recipeComplete": false
+  },
+  {
+    "id": "idea-18",
+    "title": "Lentilha, mandioca e repolho",
+    "slots": [
+      "lunch",
+      "dinner"
+    ],
+    "components": [
+      {
+        "foodId": "taco:577",
+        "role": "main"
+      },
+      {
+        "foodId": "taco:129",
+        "role": "base"
+      },
+      {
+        "foodId": "taco:151",
+        "role": "vegetable"
+      }
+    ],
+    "status": "culinary_draft",
+    "portionMode": "manual",
+    "recipeComplete": false
+  },
+  {
+    "id": "idea-19",
+    "title": "Filé mignon grelhado, batata e cenoura",
+    "slots": [
+      "lunch",
+      "dinner"
+    ],
+    "components": [
+      {
+        "foodId": "taco:358",
+        "role": "main"
+      },
+      {
+        "foodId": "taco:91",
+        "role": "base"
+      },
+      {
+        "foodId": "taco:109",
+        "role": "vegetable"
+      }
+    ],
+    "status": "culinary_draft",
+    "portionMode": "manual",
+    "recipeComplete": false
+  },
+  {
+    "id": "idea-20",
+    "title": "Merluza assada, arroz e chuchu",
+    "slots": [
+      "lunch",
+      "dinner"
+    ],
+    "components": [
+      {
+        "foodId": "taco:301",
+        "role": "main"
+      },
+      {
+        "foodId": "taco:3",
+        "role": "base"
+      },
+      {
+        "foodId": "taco:112",
+        "role": "vegetable"
+      }
+    ],
+    "status": "culinary_draft",
+    "portionMode": "manual",
+    "recipeComplete": false
+  },
+  {
+    "id": "idea-21",
+    "title": "Acém cozido, batata-doce e couve",
+    "slots": [
+      "lunch",
+      "dinner"
+    ],
+    "components": [
+      {
+        "foodId": "taco:328",
+        "role": "main"
+      },
+      {
+        "foodId": "taco:88",
+        "role": "base"
+      },
+      {
+        "foodId": "taco:116",
+        "role": "vegetable"
+      }
+    ],
+    "status": "culinary_draft",
+    "portionMode": "manual",
+    "recipeComplete": false
+  },
+  {
+    "id": "idea-22",
+    "title": "Feijão carioca, arroz e abobrinha",
+    "slots": [
+      "lunch",
+      "dinner"
+    ],
+    "components": [
+      {
+        "foodId": "taco:561",
+        "role": "main"
+      },
+      {
+        "foodId": "taco:3",
+        "role": "base"
+      },
+      {
+        "foodId": "taco:70",
+        "role": "vegetable"
+      }
+    ],
+    "status": "culinary_draft",
+    "portionMode": "manual",
+    "recipeComplete": false
+  },
+  {
+    "id": "idea-23",
+    "title": "Frango grelhado, arroz integral e cenoura",
+    "slots": [
+      "lunch",
+      "dinner"
+    ],
+    "components": [
+      {
+        "foodId": "taco:410",
+        "role": "main"
+      },
+      {
+        "foodId": "taco:1",
+        "role": "base"
+      },
+      {
+        "foodId": "taco:109",
+        "role": "vegetable"
+      }
+    ],
+    "status": "culinary_draft",
+    "portionMode": "manual",
+    "recipeComplete": false
+  },
+  {
+    "id": "idea-24",
+    "title": "Salmão grelhado, mandioca e salada",
+    "slots": [
+      "lunch",
+      "dinner"
+    ],
+    "components": [
+      {
+        "foodId": "taco:317",
+        "role": "main"
+      },
+      {
+        "foodId": "taco:129",
+        "role": "base"
+      },
+      {
+        "foodId": "taco:78",
+        "role": "vegetable"
+      },
+      {
+        "foodId": "taco:157",
+        "role": "vegetable"
+      }
+    ],
+    "status": "culinary_draft",
+    "portionMode": "manual",
+    "recipeComplete": false
+  },
+  {
+    "id": "idea-25",
+    "title": "Sobrecoxa assada, arroz e brócolis",
+    "slots": [
+      "lunch",
+      "dinner"
+    ],
+    "components": [
+      {
+        "foodId": "taco:413",
+        "role": "main"
+      },
+      {
+        "foodId": "taco:3",
+        "role": "base"
+      },
+      {
+        "foodId": "taco:100",
+        "role": "vegetable"
+      }
+    ],
+    "status": "culinary_draft",
+    "portionMode": "manual",
+    "recipeComplete": false
+  },
+  {
+    "id": "idea-26",
+    "title": "Ovos cozidos, batata e beterraba",
+    "slots": [
+      "lunch",
+      "dinner"
+    ],
+    "components": [
+      {
+        "foodId": "taco:488",
+        "role": "main"
+      },
+      {
+        "foodId": "taco:91",
+        "role": "base"
+      },
+      {
+        "foodId": "taco:97",
+        "role": "vegetable"
+      }
+    ],
+    "status": "culinary_draft",
+    "portionMode": "manual",
+    "recipeComplete": false
+  },
+  {
+    "id": "idea-27",
+    "title": "Lombo assado, mandioca e chuchu",
+    "slots": [
+      "lunch",
+      "dinner"
+    ],
+    "components": [
+      {
+        "foodId": "taco:432",
+        "role": "main"
+      },
+      {
+        "foodId": "taco:129",
+        "role": "base"
+      },
+      {
+        "foodId": "taco:112",
+        "role": "vegetable"
+      }
+    ],
+    "status": "culinary_draft",
+    "portionMode": "manual",
+    "recipeComplete": false
+  },
+  {
+    "id": "idea-28",
+    "title": "Coxão mole, batata e couve-flor",
+    "slots": [
+      "lunch",
+      "dinner"
+    ],
+    "components": [
+      {
+        "foodId": "taco:351",
+        "role": "main"
+      },
+      {
+        "foodId": "taco:91",
+        "role": "base"
+      },
+      {
+        "foodId": "taco:118",
+        "role": "vegetable"
+      }
+    ],
+    "status": "culinary_draft",
+    "portionMode": "manual",
+    "recipeComplete": false
+  },
+  {
+    "id": "idea-29",
+    "title": "Sardinha assada, batata-doce e salada",
+    "slots": [
+      "lunch",
+      "dinner"
+    ],
+    "components": [
+      {
+        "foodId": "taco:318",
+        "role": "main"
+      },
+      {
+        "foodId": "taco:88",
+        "role": "base"
+      },
+      {
+        "foodId": "taco:78",
+        "role": "vegetable"
+      },
+      {
+        "foodId": "taco:157",
+        "role": "vegetable"
+      }
+    ],
+    "status": "culinary_draft",
+    "portionMode": "manual",
+    "recipeComplete": false
+  },
+  {
+    "id": "idea-30",
+    "title": "Feijão preto, batata e cenoura",
+    "slots": [
+      "lunch",
+      "dinner"
+    ],
+    "components": [
+      {
+        "foodId": "taco:567",
+        "role": "main"
+      },
+      {
+        "foodId": "taco:91",
+        "role": "base"
+      },
+      {
+        "foodId": "taco:109",
+        "role": "vegetable"
+      }
+    ],
+    "status": "culinary_draft",
+    "portionMode": "manual",
+    "recipeComplete": false
+  }
+]
