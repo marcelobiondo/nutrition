@@ -1,5 +1,5 @@
 # Operação DEV — Cloudflare
-Status: preparação local; nenhum recurso remoto criado por esta configuração.
+Status em 2027-01-01: Worker, D1, domínio e Access exclusivos publicados/configurados. A primeira implantação ocorreu manualmente via Wrangler; o build automático ainda não foi conectado.
 
 ## Recursos exclusivos
 - Worker: `nutrition-dev`
@@ -29,3 +29,13 @@ Referências:
 - https://developers.cloudflare.com/workers/configuration/cloudflare-access/
 - https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/
 - https://developers.cloudflare.com/workers/static-assets/binding/
+
+
+## Registro de implantação DEV — 2027-01-01
+- Cloudflare Zero Trust Free: política Nutrition DEV exclusiva, apenas dois e-mails autorizados (não versionados), sessão padrão de 24h e aplicação por hostname.
+- D1 exclusivo: as três tabelas foram criadas pelo console SQL, com a coluna de proveniência de micronutrientes já incluída. O histórico Wrangler de migrations não foi inicializado: **não reaplique 0002 remotamente sem conciliar o histórico**.
+- Seed executado via Wrangler remoto, 4.645 instruções; consulta independente confirmou 172 alimentos e 4.472 linhas de nutrientes.
+- Worker implantado com assets protegidos, binding DB, emissor e AUD de Access definidos no ambiente, rota DEV e workers.dev/preview desativados.
+- Teste HTTP sem sessão: `/` e `/api/status` devolveram 302 para Access; hostname alternativo workers.dev devolveu 404.
+- Falta teste autenticado real (home e `/api/status`) e configuração de CI/CD exclusiva. Não tratar esta implantação como produção ou como sistema apto a armazenar informações clínicas.
+- API token de implantação temporário, de escopo reduzido e fora do Git. Nunca guardar ou usar tokens de outros projetos. Revogar após a configuração inicial.

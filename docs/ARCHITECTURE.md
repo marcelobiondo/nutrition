@@ -4,7 +4,7 @@
 O motor existente e o protótipo sem dependências continuam executáveis localmente. O build estático demonstra o fluxo, mas não representa o frontend React/Carbon final. Não armazenar dados pessoais, metas, refeições reais ou informações de saúde no Git. O repositório é público.
 
 ## Cloudflare
-- Worker preparado: nutrition-dev, com D1 próprio apenas quando criado e autorizado. Nenhum ID de D1 presente.
+- Worker preparado: nutrition-dev, com D1 próprio apenas quando criado e autorizado. D1 exclusivo criado e vinculado em DEV; IDs remotos seguem fora do Git.
 - Wrangler DEV está preparado para encaminhar assets por Worker com autenticação obrigatória; workers.dev e preview_urls desativados. Não configurar rota principal nesta fase.
 - Configurar domínio DEV separado (proposta: nutrition-dev.marcelobiondo.com.br); domínio nutrition.marcelobiondo.com.br reservado para produção futura.
 - Cloudflare Access com audience específica e política explícita, validar JWT de usuário via jose no Worker antes de servir os assets ou operações privadas. Não reutilizar chave, banco ou audience dos outros apps. Garantir ausência de rota de bypass e validar isolamento com duas contas.
@@ -15,3 +15,5 @@ O motor existente e o protótipo sem dependências continuam executáveis localm
 Referências: https://developers.cloudflare.com/workers/static-assets/ ; https://developers.cloudflare.com/workers/previews/custom-domains/ ; https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/
 
 O procedimento operacional e o seed do catálogo estão em [DEPLOY-DEV.md](DEPLOY-DEV.md).
+
+Em 2027-01-01, o domínio DEV foi publicado com Access, D1 e upload manual. A configuração versionada continua sem rotas ou identificadores remotos; a configuração local ignorada foi usada para o deploy. Teste autenticado e deploy automático permanecem pendentes.
