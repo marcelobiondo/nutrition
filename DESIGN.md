@@ -5,3 +5,9 @@
 - Estados: sem plano, bloqueio de segurança, falta de composição/conversões, prévia de compras, integração ausente. Sem mensagens punitivas.
 - A versão DEV é HTML/CSS/JS; a implementação final deve reutilizar React, TypeScript, Vite, IBM Carbon e padrões dos outros apps com tokens de tema próprios.
 - Revisar antes do MVP: foco de modal, leitor de tela, contraste, alvos de toque, safe areas iOS, navegação por teclado, responsividade em dispositivos reais.
+
+## Incremento PWA v0.3
+- Navegação inferior fixa no mobile respeita safe areas; desktop mantém navegação superior.
+- Calendário abre na semana atual e permite navegar entre semanas, preservando os rascunhos somente na sessão atual.
+- Manifest e ícones originais; service worker network-only, sem armazenamento/caches de páginas autenticadas.
+- O próximo incremento deve migrar a UI para React/TypeScript/Carbon e implementar persistência autorizada no D1. A UI atual não é o MVP final.

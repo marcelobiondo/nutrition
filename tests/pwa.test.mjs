@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {configFromEnv} from '../scripts/configure-deploy.mjs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url));
+test('PWA manifest and its PNG assets exist and match sizes',()=>{
+ const m=JSON.parse(read('dist/manifest.webmanifest'));
+ assert.equal(m.display,'standalone');assert.equal(m.start_url,'/');
+ for(const icon of m.icons){const b=read('dist'+icon.src);assert.equal(b.readUInt32BE(16),Number(icon.sizes.split('x')[0]));}
+ assert.match(read('dist/index.html').toString(),/rel="manifest"/);
+ assert.match(read('dist/_headers').toString(),/worker-src 'self'/);
+});
+test('service worker does not cache authenticated content',()=>{
+ const sw=read('dist/sw.js').toString();
+ assert.doesNotMatch(sw,/caches\.|cache\.put/);assert.match(sw,/fetch\(event.request\)/);
+});
+test('CI config rejects incomplete secrets and exclusively targets DEV',()=>{
+ assert.throws(()=>configFromEnv({}));
+ const config=configFromEnv({NUTRITION_D1_ID:'00000000-0000-0000-0000-000000000001',NUTRITION_TEAM_DOMAIN:'https://demo.cloudflareaccess.com',NUTRITION_POLICY_AUD:'a'.repeat(64)});
+ assert.equal(config.name,'nutrition-dev');assert.equal(config.routes[0].pattern,'nutrition-dev.marcelobiondo.com.br');
+ assert.equal(config.workers_dev,false);assert.equal(config.preview_urls,false);assert.equal(config.d1_databases[0].database_name,'nutrition-dev-db');
+});

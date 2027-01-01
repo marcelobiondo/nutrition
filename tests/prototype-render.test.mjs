@@ -13,7 +13,7 @@ test('standalone prototype parses and renders through each screen without networ
  for(const script of scripts)vm.runInContext(script,context);
  assert.match(element('app').innerHTML,/Cardápio da semana/);
  assert.equal((element('app').innerHTML.match(/class="meal"/g)||[]).length,2);
- vm.runInContext("day=6;render()",context);assert.match(element('app').innerHTML,/Domingo/);
+ vm.runInContext("const originalWeek=weekStart;slots[0].locked=true;moveWeek(1);if(weekStart===originalWeek)throw Error('week did not advance');moveWeek(-1);if(weekStart!==originalWeek||!slots[0].locked)throw Error('week draft not restored');slots[0].locked=false;day=6;render()",context);assert.match(element('app').innerHTML,/Domingo/);
  vm.runInContext("const before=slots[0].ideaId;choiceShift=1;generate();if(before===slots[0].ideaId)throw Error('same');page='groceries';render()",context);assert.match(element('app').innerHTML,/Ingredientes da semana/);
  vm.runInContext("page='catalog';render()",context);assert.match(element('foodgrid').innerHTML,/Arroz/);
  vm.runInContext("detail('taco:3')",context);assert.match(element('overlay').innerHTML,/Ferro/);

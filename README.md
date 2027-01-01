@@ -2,7 +2,7 @@
 
 Um assistente de planejamento alimentar que transforma preferências e rotina em refeições que cabem na vida real.
 
-**Status:** protótipo DEV v0.2 publicado no Worker `nutrition-dev`, com acesso restrito. Catálogo importado em D1 exclusivo; sem persistência de dados reais de saúde. Verificação de login autenticado ainda pendente.
+**Status:** protótipo DEV v0.2 publicado no Worker `nutrition-dev`, com acesso restrito. Catálogo importado em D1 exclusivo; sem persistência de dados reais de saúde. Login autenticado confirmado pelo usuário. A v0.3 prepara a instalação PWA, navegação mobile e semanas reais; publicação depende de CI/CD dedicada.
 
 ## Executar localmente
 
@@ -43,4 +43,4 @@ Amostra extraída do texto indexado do PDF oficial. O Excel oficial não foi obt
 
 A aplicação não contém perfis reais, dados clínicos, tokens ou IDs privados. Não inserir dados pessoais de saúde no repositório ou protótipo. Sem cálculo de déficit, metas prescritas ou compensação por exercício; declaração de alergia bloqueia sugestões até revisão. Almoço e jantar não correspondem à alimentação diária completa. Não usar o protótipo como recomendação profissional.
 
-Browser check pendente: o navegador local da fase 0.2 não estava instalado corretamente. O teste Node com DOM simulado não substitui validação visual ou teste de acessibilidade real. Build e CI não são deploy.
+Browser check pendente: o executável Chromium local não está disponível. O teste Node com DOM simulado não substitui validação visual ou teste de acessibilidade real. Build e CI não são deploy.

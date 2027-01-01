@@ -8,7 +8,7 @@ const headers = {
   'X-Robots-Tag':'noindex, nofollow',
   'X-Content-Type-Options':'nosniff',
   'Referrer-Policy':'no-referrer',
-  'Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  'Content-Security-Policy':"default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 };
 function response(text,status) {
   return new Response(text,{status,headers:{...headers,'Content-Type':'text/plain; charset=utf-8'}});

@@ -39,3 +39,19 @@ Referências:
 - Teste HTTP sem sessão: `/` e `/api/status` devolveram 302 para Access; hostname alternativo workers.dev devolveu 404.
 - Falta teste autenticado real (home e `/api/status`) e configuração de CI/CD exclusiva. Não tratar esta implantação como produção ou como sistema apto a armazenar informações clínicas.
 - API token de implantação temporário, de escopo reduzido e fora do Git. Nunca guardar ou usar tokens de outros projetos. Revogar após a configuração inicial.
+
+## CI/CD preparada (v0.3)
+O job `deploy-dev` roda **somente** em push para `dev`, depois dos testes, e permanece desabilitado até a configuração explícita de credenciais. Não aplica migrations, não semeia o D1, não muda o Access nem toca produção.
+
+1. No GitHub, crie o ambiente `nutrition-dev` em Settings → Environments e restrinja deployments ao branch `dev`.
+2. Em Cloudflare, crie um **novo** API token dedicado a CI, preferencialmente account-owned e restrito ao Worker `nutrition-dev` (Editor), se o recurso granular estiver disponível na conta. Para manter o custom domain configurado pelo Wrangler, autorize Workers Routes Write apenas na zona pertinente. Use Account Settings Read e somente acesso de leitura ao D1 DEV se necessário. Não conceda KV, R2 ou D1 Write; não use tokens dos demais apps. Se a conta só oferecer Workers Scripts Edit no nível da conta, revise o risco (pode editar outros Workers) antes de prosseguir.
+3. Em Settings → Environments → nutrition-dev → Environment secrets, adicione:
+   - `CLOUDFLARE_API_TOKEN`: o novo token (nunca cole em chat, commit, issue ou logs).
+   - `CLOUDFLARE_ACCOUNT_ID`: ID da conta.
+   - `NUTRITION_D1_ID`: ID do banco nutrition-dev-db.
+   - `NUTRITION_TEAM_DOMAIN`: URL https da equipe Access, sem barra final.
+   - `NUTRITION_POLICY_AUD`: AUD da aplicação Nutrition DEV.
+4. Em Settings → Secrets and variables → Actions → Variables, crie **repository variable** `NUTRITION_DEV_DEPLOY_ENABLED` com valor `true`. Faça novo commit/push em dev; não habilite antes dos secrets.
+5. Verifique o job, login autorizado, status do catálogo, recusa de acessos anônimos/host alternativo, manifest e instalação. Revogue o token se não for mais necessário; não reutilize a credencial temporária revogada da primeira implantação.
+
+O script `scripts/configure-deploy.mjs` aceita apenas os dados necessários do ambiente e gera arquivo ignorado pelo Git, com Worker, domínio e banco DEV fixos. Sem configuração válida, falha antes de executar Wrangler. Referências: https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/ e https://developers.cloudflare.com/workers/authorization/workers/.
